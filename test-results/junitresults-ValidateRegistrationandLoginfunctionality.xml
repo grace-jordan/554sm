@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites disabled="0" errors="0" failures="3" tests="3" time="2.298">
+ <testsuite name="Validate Registration and Login functionality" timestamp="2025-11-20T10:55:54" hostname="localhost" time="2.298" errors="0" tests="3" skipped="0" disabled="0" failures="3">
+  <testcase classname="Validate Registration and Login functionality" name="login user" time="0.491">
+   <failure type="toBe" message="Expected 401 to be 200."><![CDATA[at <Jasmine>
+    at UserContext.<anonymous> (/Users/gracie/Desktop/Rice Fall '25/backend/spec/login.spec.js:64:28)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)]]>
+   </failure>
+   <failure type="toBe" message="Expected undefined to be &apos;testUseras1763671537147&apos;."><![CDATA[at <Jasmine>
+    at UserContext.<anonymous> (/Users/gracie/Desktop/Rice Fall '25/backend/spec/login.spec.js:65:35)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)]]>
+   </failure>
+   <failure type="toBe" message="Expected undefined to be &apos;success&apos;."><![CDATA[at <Jasmine>
+    at UserContext.<anonymous> (/Users/gracie/Desktop/Rice Fall '25/backend/spec/login.spec.js:66:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)]]>
+   </failure>
+  </testcase>
+  <testcase classname="Validate Registration and Login functionality" name="register new user" time="0.182" />
+  <testcase classname="Validate Registration and Login functionality" name="Log out &quot;testUser&quot;&lt;ID&gt;" time="0.913" />
+ </testsuite>
+</testsuites>
