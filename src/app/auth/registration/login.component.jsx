@@ -104,7 +104,7 @@ export default function LoginComponent()  {
                     <h2>Sign in with Google! <a href="/auth/google">Click here</a></h2> 
                     <form id = "form1" className="customPost" onSubmit={handleSubmit}>
                         <label>Username: </label><br/>
-                        <input type="text" value={username} 
+                        <input type="text" value={username} autoCapitalize="none" autoCorrect="off" spellCheck={false}
                             onChange={(e) =>setUsername(e.target.value)} placeholder='username' required/>
                         <br/><br/>
                         <label>Password:</label><br/>
