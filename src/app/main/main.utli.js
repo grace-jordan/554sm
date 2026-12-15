@@ -5,7 +5,7 @@ export async function getPost(userInfo, friendsUsernames = []) {
         return { success: false, userPosts: [] };
 
 
-    const res = await fetch('https://finalgj27-525c0cb196ca.herokuapp.com/articles', {
+    const res = await fetch('/articles', {
         method: 'GET',
         credentials: 'include', // cookies
     });
@@ -37,7 +37,7 @@ export async function getPost(userInfo, friendsUsernames = []) {
     if (friendsUsernames && friendsUsernames.length > 0) {
         friendPosts = await Promise.all(
             friendsUsernames.map(async friendUsername => {
-                const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/articles/${friendUsername}`, {
+                const res = await fetch(`/articles/${friendUsername}`, {
                     method: 'GET',
                     credentials: 'include'
                 });

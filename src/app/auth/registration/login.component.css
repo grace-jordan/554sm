@@ -7,6 +7,10 @@
   margin: 8px 0 0;
 }
 
+/* index.css makes body a flex container, which shrink-wraps #root. Let it fill
+   the width so the login/register box can center. */
+#root:has(.cont) { width: 100%; }
+
 .cont {
   display: flex;
   flex-direction: column;

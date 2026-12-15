@@ -27,7 +27,7 @@ function Sidebar({ onFriendsChange }) {
       setUserInfo(parsedUser);
 
       // Load friends' info
-      const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/following/`, {
+      const res = await fetch(`/following/`, {
         credentials: "include"
       });
 
@@ -42,7 +42,7 @@ function Sidebar({ onFriendsChange }) {
           let headline = "No status yet";
 
           const hRes = await fetch(
-              `https://finalgj27-525c0cb196ca.herokuapp.com/headline/${username}`,
+              `/headline/${username}`,
               { credentials: "include" }
             );
             if (hRes.ok) {
@@ -53,7 +53,7 @@ function Sidebar({ onFriendsChange }) {
             let avatar = null;
 
             const aRes = await fetch(
-              `https://finalgj27-525c0cb196ca.herokuapp.com/avatar/${username}`,
+              `/avatar/${username}`,
               { credentials: "include" }
             );
             if (aRes.ok) {
@@ -80,7 +80,7 @@ function Sidebar({ onFriendsChange }) {
     async function loadAvatar() {
       if (!userInfo || !userInfo.username) 
         return;
-      const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/avatar/${userInfo.username}`, {
+      const res = await fetch(`/avatar/${userInfo.username}`, {
         credentials: "include",
       });
       if (!res.ok) return;
@@ -94,7 +94,7 @@ function Sidebar({ onFriendsChange }) {
     async function loadheadline() {
       if (!userInfo || !userInfo.username) 
         return;
-      const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/headline/${userInfo.username}`, {
+      const res = await fetch(`/headline/${userInfo.username}`, {
         credentials: "include",
       });
       if (!res.ok) return;
@@ -125,7 +125,7 @@ function Sidebar({ onFriendsChange }) {
   const handleRemoveFriend = async (index) => {
     const friendToRemove = friends[index].username;
     const res = await fetch(
-      `https://finalgj27-525c0cb196ca.herokuapp.com/following/${friendToRemove}`,
+      `/following/${friendToRemove}`,
       {
         method: "DELETE",
         credentials: "include",
@@ -162,7 +162,7 @@ function Sidebar({ onFriendsChange }) {
 
     // Update the user info in state
     const res = await fetch(
-    `https://finalgj27-525c0cb196ca.herokuapp.com/headline`,
+    `/headline`,
     {
       method: "PUT",
       credentials: "include",

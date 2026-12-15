@@ -68,7 +68,7 @@ export default function LoginComponent()  {
             return;
         } */
 
-        const res = await fetch('https://finalgj27-525c0cb196ca.herokuapp.com/register', {
+        const res = await fetch('/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: "include",
@@ -101,7 +101,7 @@ export default function LoginComponent()  {
             <div>
                     {!showRegister && (<>
                     <h1>Login</h1>
-                    <h2>Sign in with Google! <a href="https://finalgj27-525c0cb196ca.herokuapp.com/auth/google">Click here</a></h2> 
+                    <h2>Sign in with Google! <a href="/auth/google">Click here</a></h2> 
                     <form id = "form1" className="customPost" onSubmit={handleSubmit}>
                         <label>Username: </label><br/>
                         <input type="text" value={username} 

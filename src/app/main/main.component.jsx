@@ -29,7 +29,7 @@ function MainPage() {
 
     useEffect(() => {
         const fetchUser = async () => {
-            const res = await fetch("https://finalgj27-525c0cb196ca.herokuapp.com/auth/me", {
+            const res = await fetch("/auth/me", {
                 credentials: "include"
             });
 
@@ -67,7 +67,7 @@ function MainPage() {
         if (selectedFile) 
             formData.append("postImage", selectedFile);
 
-        const res = await fetch("https://finalgj27-525c0cb196ca.herokuapp.com/article", {
+        const res = await fetch("/article", {
             method: "POST",
             credentials: "include",
             body: formData
@@ -108,7 +108,7 @@ function MainPage() {
 
         const cid = comment[postIndex].comments[commentIndex].cid;
 
-        const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/articles/${post.pid}`, {
+        const res = await fetch(`/articles/${post.pid}`, {
             method: "PUT",
             credentials: "include",
             headers: { "Content-Type": "application/json" },
@@ -190,7 +190,7 @@ function MainPage() {
         console.log("Post object:", post);
         if (!post) return;
 
-        const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/articles/${post.pid}`, {
+        const res = await fetch(`/articles/${post.pid}`, {
             method: "PUT",
             credentials: "include",
             headers: {
@@ -283,7 +283,7 @@ function MainPage() {
                                             onClick={async () => {
                                                 const post = currPosts[index];
 
-                                                const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/articles/${post.pid}`, {
+                                                const res = await fetch(`/articles/${post.pid}`, {
                                                     method: "PUT",
                                                     credentials: "include",
                                                     headers: { "Content-Type": "application/json" },

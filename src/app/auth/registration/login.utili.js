@@ -2,7 +2,7 @@
 export async function hLogin (username, logPass) {
     
 
-    const res = await fetch('https://finalgj27-525c0cb196ca.herokuapp.com/login', {  
+    const res = await fetch('/login', {  
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

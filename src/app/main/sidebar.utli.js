@@ -1,7 +1,7 @@
 
 
 export async function Clear () {
-  const res = await fetch("https://finalgj27-525c0cb196ca.herokuapp.com/logout", {
+  const res = await fetch("/logout", {
     method: "PUT",
     credentials: "include"
   });
@@ -19,7 +19,7 @@ export async function addFriendUtility(allFriends, newFriendName) {
     return { success: false, message: "No friend name provided" };
   }
 
-  const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/following/${newFriendName}`, {
+  const res = await fetch(`/following/${newFriendName}`, {
             method: "PUT",
             credentials: "include",
         });
@@ -37,7 +37,7 @@ export async function addFriendUtility(allFriends, newFriendName) {
         // get headline
         let headline = "No status yet";
         const headRes = await fetch(
-          `https://finalgj27-525c0cb196ca.herokuapp.com/headline/${username}`,
+          `/headline/${username}`,
           { credentials: "include" }
         );
 
@@ -49,7 +49,7 @@ export async function addFriendUtility(allFriends, newFriendName) {
 
         let avatar = null;
         const avatarRes = await fetch(
-          `https://finalgj27-525c0cb196ca.herokuapp.com/avatar/${username}`,
+          `/avatar/${username}`,
           { credentials: "include" }
         );
 

@@ -25,7 +25,7 @@ function Profile() {
 
   //const storedUser = pullInfo();
   async function fetchProfile() {
-      const uRes = await fetch("https://finalgj27-525c0cb196ca.herokuapp.com/username", {
+      const uRes = await fetch("/username", {
         credentials: "include"
       });
       const uData = await uRes.json();
@@ -34,12 +34,12 @@ function Profile() {
       let display, email, phone, zip, dob, avatar;
 
       const [dRes, eRes, pRes, zRes, dobRes, aRes] = await Promise.all([
-      fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/display/${username}`, { credentials: "include" }),
-      fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/email/${username}`,   { credentials: "include" }),
-      fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/phone/${username}`,   { credentials: "include" }),
-      fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/zipcode/${username}`, { credentials: "include" }),
-      fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/dob/${username}`,     { credentials: "include" }),
-      fetch(`https://finalgj27-525c0cb196ca.herokuapp.com/avatar/${username}`,     { credentials: "include" })
+      fetch(`/display/${username}`, { credentials: "include" }),
+      fetch(`/email/${username}`,   { credentials: "include" }),
+      fetch(`/phone/${username}`,   { credentials: "include" }),
+      fetch(`/zipcode/${username}`, { credentials: "include" }),
+      fetch(`/dob/${username}`,     { credentials: "include" }),
+      fetch(`/avatar/${username}`,     { credentials: "include" })
     ]);
 
     if (dRes.ok) 
@@ -113,7 +113,7 @@ function Profile() {
     const formData = new FormData();
     formData.append("image", selectedFile);   
 
-      const res = await fetch("https://finalgj27-525c0cb196ca.herokuapp.com/avatar", {
+      const res = await fetch("/avatar", {
           method: "PUT",
           credentials: "include", 
           body: formData
@@ -196,7 +196,7 @@ function Profile() {
 
   for (const [key, value] of Object.entries(updates)) {
 
-    const res = await fetch(`https://finalgj27-525c0cb196ca.herokuapp.com${endpointMap[key]}`, {
+    const res = await fetch(`${endpointMap[key]}`, {
       method: "PUT",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
