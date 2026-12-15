@@ -1,0 +1,459 @@
+/* Palette: deep purple / white / electric cyan accent */
+:root {
+  --ink: #1b0b3a;
+  --purple-900: #2a1060;
+  --purple-700: #4c1d95;
+  --purple-500: #7c3aed;
+  --purple-300: #c4b5fd;
+  --purple-100: #f1ecff;
+  --white: #ffffff;
+  --accent: #22d3ee;
+  --accent-dark: #0e9fb8;
+  --glass: rgba(255, 255, 255, 0.82);
+  --shadow: 0 8px 28px rgba(76, 29, 149, 0.18);
+  --sidebar-w: 290px;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.18), transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(34, 211, 238, 0.14), transparent 40%),
+    var(--purple-100);
+  background-attachment: fixed;
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* index.css makes body a flex container, which shrink-wraps #root. Let it fill
+   the page on this screen so .content spans from the sidebar edge to the right. */
+#root:has(.main-container) { width: 100%; }
+
+.main-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+  margin-left: var(--sidebar-w);
+}
+
+/* ---------- Sidebar shell ---------- */
+.side {
+  background: linear-gradient(175deg, var(--purple-900) 0%, var(--purple-700) 100%);
+  color: var(--white);
+  padding: 22px 18px;
+  position: fixed;
+  width: var(--sidebar-w);
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow-y: auto;
+  z-index: 1000;
+  border-right: 1px solid var(--accent);
+  box-shadow: 4px 0 24px rgba(42, 16, 96, 0.35);
+}
+
+.side img#sidepfp {
+  display: block;
+  margin: 14px auto 10px;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+  background-color: var(--purple-300);
+}
+
+.side img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--purple-300);
+}
+
+.side p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  padding: 8px 12px;
+  border-radius: 999px;
+  margin: 8px 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.side input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  outline: none;
+}
+
+.side input[type="text"]::placeholder { color: var(--purple-300); }
+
+.side input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+#link,
+#link2 {
+  display: inline-block;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin: 0 6px 6px 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#link:hover,
+#link2:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* ---------- Feed container ---------- */
+#posts {
+  padding: 0;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+}
+
+/* ---------- Compose box ---------- */
+#newPosts {
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--purple-300);
+  border-top: 4px solid var(--purple-500);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  border-radius: 14px;
+  margin: 0 auto 20px;
+  max-width: 820px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#newp {
+  flex: 1 1 100%;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 14px;
+  min-height: 56px;
+  border-radius: 10px;
+  border: 1px solid var(--purple-300);
+  background: var(--white);
+  outline: none;
+}
+
+#newPosts input[type="text"]:focus,
+.commS input[type="text"]:focus,
+#s1:focus {
+  border-color: var(--purple-500);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+/* ---------- Buttons ---------- */
+#postbutt,
+#canbutt,
+.postb,
+#updbutt,
+.remove-btn,
+.customPost button {
+  padding: 8px 18px;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#postbutt,
+.postb,
+#updbutt,
+.customPost button {
+  background: linear-gradient(135deg, var(--purple-500), var(--purple-700));
+  color: var(--white);
+}
+
+#postbutt:hover,
+.postb:hover,
+#updbutt:hover,
+.customPost button:hover {
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.5);
+  transform: translateY(-2px);
+}
+
+#updbutt {
+  margin-top: 8px;
+  background: var(--accent);
+  color: var(--ink);
+}
+#updbutt:hover { background: var(--white); }
+
+#canbutt {
+  background-color: var(--white);
+  color: var(--purple-700);
+  border: 1px solid var(--purple-300);
+}
+#canbutt:hover { background-color: var(--purple-100); }
+
+/* ---------- Search ---------- */
+#search {
+  margin: 0 auto 20px;
+  max-width: 820px;
+}
+
+#s1 {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--purple-300);
+  background: var(--white);
+  outline: none;
+  box-shadow: 0 2px 8px rgba(76, 29, 149, 0.08);
+}
+
+/* ---------- Post cards ---------- */
+.customPost {
+  background: var(--white);
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin: 0 auto 18px;
+  width: 100%;
+  max-width: 820px;
+  border: 1px solid var(--purple-300);
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(76, 29, 149, 0.1);
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* every non-button child takes a full row; buttons share a row */
+.customPost > *:not(button) { flex: 1 1 100%; margin-top: 0; margin-bottom: 0; }
+.customPost > br { display: none; }
+.customPost > p { margin: 0; }
+.customPost > small { margin-bottom: 8px; }
+
+/* flatten the comment section so its Comment button joins Like / Edit */
+.commS { display: contents; }
+.commS > * { flex: 1 1 100%; }
+.commS > br { display: none; }
+.commS > b {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--purple-300);
+}
+.commS > button.postb { flex: 0 0 auto; order: 1; }
+.customPost > button.postb { flex: 0 0 auto; order: 1; }
+
+/* center the cards on the page */
+#posts .row {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  width: 100%;
+}
+#posts .row > .customPost {
+  width: 100%;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.customPost:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.customPost .pics {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 0 auto 8px;
+  flex: 0 0 auto;
+}
+
+.customPost small { color: var(--purple-700); opacity: 0.75; }
+
+.friendPost { border-left: 5px solid var(--accent); }
+.ownPost { border-left: 5px solid var(--purple-500); }
+
+.postb.liked {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Comments ---------- */
+
+.commS input[type="text"] {
+  width: 100%;
+  padding: 9px 14px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--purple-300);
+  outline: none;
+}
+
+.comment-list { margin-top: 8px; }
+
+.comment-bubble { margin-bottom: 6px; }
+
+.comment-author {
+  font-weight: 600;
+  color: var(--purple-700);
+  margin-right: 6px;
+}
+
+.comment-text {
+  display: inline-block;
+  background: var(--purple-100);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.small-edit {
+  padding: 2px 10px !important;
+  font-size: 12px !important;
+  margin-left: 6px !important;
+}
+
+.load-more-wrapper { text-align: center; margin: 10px 0 30px; }
+
+/* ---------- Friends list (shared with sidebar markup) ---------- */
+.friend-info p {
+  background: none;
+  padding: 0;
+  margin: 0;
+  justify-content: flex-start;
+}
+
+/* ---------- Responsive (sidebar stays on the left) ---------- */
+@media (max-width: 992px) {
+  :root { --sidebar-w: 220px; }
+  .content { padding: 20px 16px; }
+  .side { padding: 16px 12px; }
+  .side img#sidepfp { width: 76px; height: 76px; }
+  #posts, #newPosts, #search, #posts .row > .customPost { max-width: 100%; }
+}
+
+@media (max-width: 576px) {
+  :root { --sidebar-w: 150px; }
+  .content { padding: 14px 8px; }
+  .side { padding: 12px 8px; }
+  .side img#sidepfp { width: 56px; height: 56px; }
+  .side p, #link, #link2 { font-size: 12px; }
+  .side p { padding: 6px 8px; }
+  #newPosts, .customPost { padding: 12px; border-radius: 12px; }
+  #newPosts button { flex: 1 1 auto; }
+  #postbutt, #canbutt, .postb, #updbutt { padding: 7px 14px; font-size: 13px; }
+}
+
+/* ---------- Phones: sidebar slides in from the left ---------- */
+/* hidden on bigger screens, where the sidebar is always showing */
+.menu-toggle,
+.menu-backdrop { display: none; }
+
+@media (max-width: 768px) {
+  :root { --sidebar-w: min(290px, 85vw); }
+
+  /* posts get the whole screen; top padding leaves room for the menu button
+     (and the status bar when the site is installed as an app) */
+  .content {
+    margin-left: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 62px) 12px 28px;
+  }
+
+  /* sidebar waits off-screen to the left until the button is tapped */
+  .side {
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
+    box-shadow: none;
+  }
+  .menu-open .side {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(42, 16, 96, 0.35);
+  }
+
+  /* dark layer behind the open sidebar; tap it to close */
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 11, 58, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 999;
+  }
+  .menu-open .menu-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* the open/close button */
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    left: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple-900), var(--purple-700));
+    color: var(--white);
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: var(--shadow);
+    z-index: 1100;
+    transition: left 0.28s ease;
+  }
+  /* slides out to sit just right of the open sidebar */
+  .menu-open .menu-toggle { left: calc(var(--sidebar-w) + 10px); }
+}

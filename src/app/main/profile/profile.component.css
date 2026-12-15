@@ -1,0 +1,191 @@
+/* Profile page: purple / white / cyan, matching main + login */
+.everything {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+  color: #1b0b3a;
+}
+
+/* header card: avatar + buttons + back link */
+.mainpfpstuff {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #2a1060, #4c1d95);
+  border-bottom: 2px solid #22d3ee;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(76, 29, 149, 0.25);
+}
+
+.pfp {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  background-color: #c4b5fd;
+  border-radius: 50%;
+  border: 3px solid #22d3ee;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+}
+
+/* buttons */
+.everything button,
+.everything input[type="submit"],
+.updbutt,
+#butt {
+  padding: 9px 20px;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.everything button:hover,
+.everything input[type="submit"]:hover,
+.updbutt:hover,
+#butt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.5);
+}
+
+.mainpfpstuff #updbutt {
+  background: #22d3ee;
+  color: #1b0b3a;
+}
+
+.back {
+  margin-left: auto;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 7px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.back:hover {
+  background: #22d3ee;
+  border-color: #22d3ee;
+  color: #1b0b3a;
+}
+
+/* two cards side by side */
+.both {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 32px;
+  width: 100%;
+}
+
+.updateside,
+.currentInfo {
+  flex: 1 1 360px;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #c4b5fd;
+  border-top: 4px solid #7c3aed;
+  color: #1b0b3a;
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.18);
+  overflow-wrap: anywhere;
+}
+
+.currentInfo { border-top-color: #22d3ee; }
+
+.updateside h2,
+.currentInfo h2 {
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: #4c1d95;
+}
+
+.updateside label { font-weight: 500; color: #4c1d95; }
+
+.currentInfo p {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #c4b5fd;
+}
+
+.currentInfo strong { color: #7c3aed; }
+
+#DisplayName,
+#Email,
+#PhoneNumber,
+#Zipcode,
+#pasw,
+.updateside input:not([type="submit"]) {
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 5px;
+  margin-bottom: 6px;
+  border: 1px solid #c4b5fd;
+  border-radius: 10px;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.updateside input:not([type="submit"]):focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.error { color: #b4234f; font-size: 0.85rem; }
+.success { color: #0e9fb8; font-weight: 600; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .everything { padding: 20px 14px 40px; }
+
+  .both {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .updateside,
+  .currentInfo {
+    width: 100%;
+    max-width: 560px;
+    flex: 0 1 auto;
+    padding: 24px;
+  }
+
+  .pfp { width: 80px; height: 80px; }
+}
+
+@media (max-width: 600px) {
+  .mainpfpstuff {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .back { margin-left: 0; }
+
+  .pfp { width: 70px; height: 70px; }
+
+  .everything button,
+  .updbutt { width: 100%; }
+
+  .both { gap: 20px; }
+
+  .updateside,
+  .currentInfo { padding: 18px 14px; }
+}

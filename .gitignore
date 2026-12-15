@@ -2,3 +2,10 @@ node_modules
 npm-debug.log
 .DS_Store
 cookie*.txt
+.env
+.env.*
+dist
+coverage
+html
+.sfdx
+*.local
