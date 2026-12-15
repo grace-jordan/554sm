@@ -1,0 +1,87 @@
+/* Sidebar: friends list (palette variables come from main.component.css) */
+.friendsList,
+#friendsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  border-radius: 14px;
+  padding: 10px;
+  gap: 10px;
+  color: #ffffff;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.friend:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #22d3ee;
+  transform: translateX(3px);
+}
+
+.friend-pfp {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #22d3ee;
+  background-color: #c4b5fd;
+}
+
+.friend-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.friend-info b {
+  margin-bottom: 2px;
+  color: #22d3ee;
+}
+
+.friend-info p {
+  font-size: 12px;
+  color: #e9e3ff;
+}
+
+.remove-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background-color: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.remove-btn:hover {
+  background-color: #22d3ee;
+  border-color: #22d3ee;
+  color: #1b0b3a;
+}
+
+.add-friend {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(196, 181, 253, 0.35);
+}
+
+@media (max-width: 576px) {
+  .friend { flex-direction: column; text-align: center; padding: 8px; }
+  .friend-pfp { width: 40px; height: 40px; }
+  .friend:hover { transform: none; }
+  .remove-btn { align-self: center; }
+}
