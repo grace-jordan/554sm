@@ -10,7 +10,9 @@ import { useState, useEffect, useRef } from 'react';
 function MainPage() {
 
     const [userInfo, setuserInfo] = useState(null);
-        
+    // on phones the sidebar slides in and out; this tracks whether it's open
+    const [menuOpen, setMenuOpen] = useState(false);
+
     const [currPosts, setcurrPosts] = useState([]);
     const [newPosts, setnewPosts] = useState('');
     const [search, setSearch] = useState('');
@@ -246,7 +248,13 @@ function MainPage() {
     
     return (
 
-        <div className='main-container'>
+        <div className={`main-container${menuOpen ? ' menu-open' : ''}`}>
+            {/* these two only show up on phones (see main.component.css) */}
+            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
+                {menuOpen ? '✕' : '☰'}
+            </button>
+            <div className="menu-backdrop" onClick={() => setMenuOpen(false)}></div>
             <Sidebar onFriendsChange={setfriends} />
 
             <div className='content'>

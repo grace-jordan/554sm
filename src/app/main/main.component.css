@@ -389,3 +389,71 @@ body {
   #newPosts button { flex: 1 1 auto; }
   #postbutt, #canbutt, .postb, #updbutt { padding: 7px 14px; font-size: 13px; }
 }
+
+/* ---------- Phones: sidebar slides in from the left ---------- */
+/* hidden on bigger screens, where the sidebar is always showing */
+.menu-toggle,
+.menu-backdrop { display: none; }
+
+@media (max-width: 768px) {
+  :root { --sidebar-w: min(290px, 85vw); }
+
+  /* posts get the whole screen; top padding leaves room for the menu button
+     (and the status bar when the site is installed as an app) */
+  .content {
+    margin-left: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 62px) 12px 28px;
+  }
+
+  /* sidebar waits off-screen to the left until the button is tapped */
+  .side {
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
+    box-shadow: none;
+  }
+  .menu-open .side {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(42, 16, 96, 0.35);
+  }
+
+  /* dark layer behind the open sidebar; tap it to close */
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 11, 58, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 999;
+  }
+  .menu-open .menu-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* the open/close button */
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    left: 12px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple-900), var(--purple-700));
+    color: var(--white);
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: var(--shadow);
+    z-index: 1100;
+    transition: left 0.28s ease;
+  }
+  /* slides out to sit just right of the open sidebar */
+  .menu-open .menu-toggle { left: calc(var(--sidebar-w) + 10px); }
+}
